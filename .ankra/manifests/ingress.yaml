@@ -1,9 +1,9 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: datum.net-cms
+  name: datum-net-cms
   labels:
-    app.kubernetes.io/name: datum.net-cms
+    app.kubernetes.io/name: datum-net-cms
   annotations:
     ankra.io/generated: "true"
     cert-manager.io/cluster-issuer: ${{ ankra.ingress_tls_issuer }}
@@ -12,7 +12,7 @@ spec:
   tls:
     - hosts:
         - ${{ ankra.ingress_host }}
-      secretName: datum.net-cms-tls
+      secretName: datum-net-cms-tls
   rules:
     - host: ${{ ankra.ingress_host }}
       http:
@@ -21,6 +21,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: datum.net-cms
+                name: datum-net-cms
                 port:
                   number: 80
