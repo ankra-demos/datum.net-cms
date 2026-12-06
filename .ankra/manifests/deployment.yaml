@@ -65,13 +65,49 @@ spec:
               value: "::"
             - name: PORT
               value: "1337"
+            - name: DATABASE_CLIENT
+              value: "sqlite"
+            - name: DATABASE_FILENAME
+              value: "../tmp/data.db"
+            - name: APP_KEYS
+              valueFrom:
+                secretKeyRef:
+                  name: datum.net-cms-env
+                  key: APP_KEYS
+            - name: ADMIN_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: datum.net-cms-env
+                  key: ADMIN_JWT_SECRET
+            - name: API_TOKEN_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: datum.net-cms-env
+                  key: API_TOKEN_SALT
+            - name: TRANSFER_TOKEN_SALT
+              valueFrom:
+                secretKeyRef:
+                  name: datum.net-cms-env
+                  key: TRANSFER_TOKEN_SALT
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: datum.net-cms-env
+                  key: JWT_SECRET
+            - name: ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: datum.net-cms-env
+                  key: ENCRYPTION_KEY
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: uploads
+              mountPath: /app/public/uploads
           startupProbe:
             tcpSocket:
               port: http
-            failureThreshold: 30
+            failureThreshold: 90
             periodSeconds: 2
             timeoutSeconds: 3
           livenessProbe:
@@ -87,10 +123,12 @@ spec:
             timeoutSeconds: 3
           resources:
             limits:
-              memory: 512Mi
+              memory: 1Gi
             requests:
               cpu: 100m
-              memory: 512Mi
+              memory: 1Gi
       volumes:
         - name: tmp
+          emptyDir: {}
+        - name: uploads
           emptyDir: {}
