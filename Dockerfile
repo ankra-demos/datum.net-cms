@@ -20,6 +20,7 @@ COPY --from=build --chown=node:node /app/config ./config
 COPY --from=build --chown=node:node /app/src ./src
 COPY --from=build --chown=node:node /app/public ./public
 COPY --from=build --chown=node:node /app/data ./data
+COPY --from=build --chown=node:node /app/database ./database
 COPY --from=build --chown=node:node /app/package.json ./package.json
 USER node
 EXPOSE 1337

@@ -65,6 +65,8 @@ spec:
               value: "::"
             - name: PORT
               value: "1337"
+            - name: HOME
+              value: "/tmp"
             - name: DATABASE_CLIENT
               value: "sqlite"
             - name: DATABASE_FILENAME
