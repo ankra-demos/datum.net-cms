@@ -28,7 +28,7 @@ options:
     description: "Number of pod replicas."
   - name: "target_port"
     type: "number"
-    default: "3000"
+    default: "1337"
     required: false
     description: "Container port the application listens on."
   - name: "cpu_request"
