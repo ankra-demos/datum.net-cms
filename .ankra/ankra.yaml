@@ -43,12 +43,12 @@ options:
     description: "CPU limit per pod. Leave empty for no limit, so the pod can use idle CPU on its node instead of being throttled."
   - name: "memory_request"
     type: "string"
-    default: "512Mi"
+    default: "1Gi"
     required: false
     description: "Memory request per pod. Keep it equal to memory_limit, so the scheduler reserves what the pod may use."
   - name: "memory_limit"
     type: "string"
-    default: "512Mi"
+    default: "1Gi"
     required: false
     description: "Memory limit per pod."
   - name: "ingress_enabled"
